@@ -1,0 +1,2402 @@
+[
+  {
+    "russian_word": "я",
+    "english_word": "I"
+  },
+  {
+    "russian_word": "ты",
+    "english_word": "you"
+  },
+  {
+    "russian_word": "он",
+    "english_word": "he"
+  },
+  {
+    "russian_word": "она",
+    "english_word": "she"
+  },
+  {
+    "russian_word": "мы",
+    "english_word": "we"
+  },
+  {
+    "russian_word": "они",
+    "english_word": "they"
+  },
+  {
+    "russian_word": "это",
+    "english_word": "this"
+  },
+  {
+    "russian_word": "то",
+    "english_word": "that"
+  },
+  {
+    "russian_word": "здесь",
+    "english_word": "here"
+  },
+  {
+    "russian_word": "там",
+    "english_word": "there"
+  },
+  {
+    "russian_word": "кто",
+    "english_word": "who"
+  },
+  {
+    "russian_word": "что",
+    "english_word": "what"
+  },
+  {
+    "russian_word": "где",
+    "english_word": "where"
+  },
+  {
+    "russian_word": "когда",
+    "english_word": "when"
+  },
+  {
+    "russian_word": "почему",
+    "english_word": "why"
+  },
+  {
+    "russian_word": "как",
+    "english_word": "how"
+  },
+  {
+    "russian_word": "какой",
+    "english_word": "which"
+  },
+  {
+    "russian_word": "да",
+    "english_word": "yes"
+  },
+  {
+    "russian_word": "нет",
+    "english_word": "no"
+  },
+  {
+    "russian_word": "не",
+    "english_word": "not"
+  },
+  {
+    "russian_word": "и",
+    "english_word": "and"
+  },
+  {
+    "russian_word": "или",
+    "english_word": "or"
+  },
+  {
+    "russian_word": "но",
+    "english_word": "but"
+  },
+  {
+    "russian_word": "потому что",
+    "english_word": "because"
+  },
+  {
+    "russian_word": "если",
+    "english_word": "if"
+  },
+  {
+    "russian_word": "хотя",
+    "english_word": "although"
+  },
+  {
+    "russian_word": "в",
+    "english_word": "in"
+  },
+  {
+    "russian_word": "на",
+    "english_word": "on"
+  },
+  {
+    "russian_word": "под",
+    "english_word": "under"
+  },
+  {
+    "russian_word": "над",
+    "english_word": "above"
+  },
+  {
+    "russian_word": "за",
+    "english_word": "behind"
+  },
+  {
+    "russian_word": "перед",
+    "english_word": "in front of"
+  },
+  {
+    "russian_word": "между",
+    "english_word": "between"
+  },
+  {
+    "russian_word": "около",
+    "english_word": "near"
+  },
+  {
+    "russian_word": "от",
+    "english_word": "from"
+  },
+  {
+    "russian_word": "до",
+    "english_word": "until"
+  },
+  {
+    "russian_word": "после",
+    "english_word": "after"
+  },
+  {
+    "russian_word": "для",
+    "english_word": "for"
+  },
+  {
+    "russian_word": "к",
+    "english_word": "to"
+  },
+  {
+    "russian_word": "вверх",
+    "english_word": "up"
+  },
+  {
+    "russian_word": "вниз",
+    "english_word": "down"
+  },
+  {
+    "russian_word": "прямо",
+    "english_word": "straight"
+  },
+  {
+    "russian_word": "назад",
+    "english_word": "back"
+  },
+  {
+    "russian_word": "вперёд",
+    "english_word": "forward"
+  },
+  {
+    "russian_word": "привет",
+    "english_word": "hello"
+  },
+  {
+    "russian_word": "пока",
+    "english_word": "goodbye"
+  },
+  {
+    "russian_word": "спасибо",
+    "english_word": "thank you"
+  },
+  {
+    "russian_word": "пожалуйста",
+    "english_word": "please"
+  },
+  {
+    "russian_word": "извини",
+    "english_word": "sorry"
+  },
+  {
+    "russian_word": "доброе утро",
+    "english_word": "good morning"
+  },
+  {
+    "russian_word": "добрый вечер",
+    "english_word": "good evening"
+  },
+  {
+    "russian_word": "хорошо",
+    "english_word": "fine"
+  },
+  {
+    "russian_word": "отлично",
+    "english_word": "great"
+  },
+  {
+    "russian_word": "ноль",
+    "english_word": "zero"
+  },
+  {
+    "russian_word": "один",
+    "english_word": "one"
+  },
+  {
+    "russian_word": "два",
+    "english_word": "two"
+  },
+  {
+    "russian_word": "три",
+    "english_word": "three"
+  },
+  {
+    "russian_word": "четыре",
+    "english_word": "four"
+  },
+  {
+    "russian_word": "пять",
+    "english_word": "five"
+  },
+  {
+    "russian_word": "шесть",
+    "english_word": "six"
+  },
+  {
+    "russian_word": "семь",
+    "english_word": "seven"
+  },
+  {
+    "russian_word": "восемь",
+    "english_word": "eight"
+  },
+  {
+    "russian_word": "девять",
+    "english_word": "nine"
+  },
+  {
+    "russian_word": "десять",
+    "english_word": "ten"
+  },
+  {
+    "russian_word": "одиннадцать",
+    "english_word": "eleven"
+  },
+  {
+    "russian_word": "двенадцать",
+    "english_word": "twelve"
+  },
+  {
+    "russian_word": "двадцать",
+    "english_word": "twenty"
+  },
+  {
+    "russian_word": "сто",
+    "english_word": "hundred"
+  },
+  {
+    "russian_word": "тысяча",
+    "english_word": "thousand"
+  },
+  {
+    "russian_word": "первый",
+    "english_word": "first"
+  },
+  {
+    "russian_word": "второй",
+    "english_word": "second"
+  },
+  {
+    "russian_word": "половина",
+    "english_word": "half"
+  },
+  {
+    "russian_word": "много",
+    "english_word": "many"
+  },
+  {
+    "russian_word": "мало",
+    "english_word": "few"
+  },
+  {
+    "russian_word": "мать",
+    "english_word": "mother"
+  },
+  {
+    "russian_word": "отец",
+    "english_word": "father"
+  },
+  {
+    "russian_word": "мама",
+    "english_word": "mom"
+  },
+  {
+    "russian_word": "папа",
+    "english_word": "dad"
+  },
+  {
+    "russian_word": "сын",
+    "english_word": "son"
+  },
+  {
+    "russian_word": "дочь",
+    "english_word": "daughter"
+  },
+  {
+    "russian_word": "брат",
+    "english_word": "brother"
+  },
+  {
+    "russian_word": "сестра",
+    "english_word": "sister"
+  },
+  {
+    "russian_word": "бабушка",
+    "english_word": "grandmother"
+  },
+  {
+    "russian_word": "дедушка",
+    "english_word": "grandfather"
+  },
+  {
+    "russian_word": "дядя",
+    "english_word": "uncle"
+  },
+  {
+    "russian_word": "тётя",
+    "english_word": "aunt"
+  },
+  {
+    "russian_word": "муж",
+    "english_word": "husband"
+  },
+  {
+    "russian_word": "жена",
+    "english_word": "wife"
+  },
+  {
+    "russian_word": "ребёнок",
+    "english_word": "child"
+  },
+  {
+    "russian_word": "дети",
+    "english_word": "children"
+  },
+  {
+    "russian_word": "друг",
+    "english_word": "friend"
+  },
+  {
+    "russian_word": "семья",
+    "english_word": "family"
+  },
+  {
+    "russian_word": "родители",
+    "english_word": "parents"
+  },
+  {
+    "russian_word": "имя",
+    "english_word": "name"
+  },
+  {
+    "russian_word": "человек",
+    "english_word": "person"
+  },
+  {
+    "russian_word": "мужчина",
+    "english_word": "man"
+  },
+  {
+    "russian_word": "женщина",
+    "english_word": "woman"
+  },
+  {
+    "russian_word": "люди",
+    "english_word": "people"
+  },
+  {
+    "russian_word": "вода",
+    "english_word": "water"
+  },
+  {
+    "russian_word": "молоко",
+    "english_word": "milk"
+  },
+  {
+    "russian_word": "хлеб",
+    "english_word": "bread"
+  },
+  {
+    "russian_word": "сыр",
+    "english_word": "cheese"
+  },
+  {
+    "russian_word": "мясо",
+    "english_word": "meat"
+  },
+  {
+    "russian_word": "рыба",
+    "english_word": "fish"
+  },
+  {
+    "russian_word": "яйцо",
+    "english_word": "egg"
+  },
+  {
+    "russian_word": "сахар",
+    "english_word": "sugar"
+  },
+  {
+    "russian_word": "соль",
+    "english_word": "salt"
+  },
+  {
+    "russian_word": "перец",
+    "english_word": "pepper"
+  },
+  {
+    "russian_word": "масло",
+    "english_word": "butter"
+  },
+  {
+    "russian_word": "рис",
+    "english_word": "rice"
+  },
+  {
+    "russian_word": "суп",
+    "english_word": "soup"
+  },
+  {
+    "russian_word": "салат",
+    "english_word": "salad"
+  },
+  {
+    "russian_word": "картошка",
+    "english_word": "potato"
+  },
+  {
+    "russian_word": "помидор",
+    "english_word": "tomato"
+  },
+  {
+    "russian_word": "огурец",
+    "english_word": "cucumber"
+  },
+  {
+    "russian_word": "лук",
+    "english_word": "onion"
+  },
+  {
+    "russian_word": "яблоко",
+    "english_word": "apple"
+  },
+  {
+    "russian_word": "груша",
+    "english_word": "pear"
+  },
+  {
+    "russian_word": "банан",
+    "english_word": "banana"
+  },
+  {
+    "russian_word": "апельсин",
+    "english_word": "orange"
+  },
+  {
+    "russian_word": "лимон",
+    "english_word": "lemon"
+  },
+  {
+    "russian_word": "арбуз",
+    "english_word": "watermelon"
+  },
+  {
+    "russian_word": "виноград",
+    "english_word": "grapes"
+  },
+  {
+    "russian_word": "клубника",
+    "english_word": "strawberry"
+  },
+  {
+    "russian_word": "вишня",
+    "english_word": "cherry"
+  },
+  {
+    "russian_word": "морковь",
+    "english_word": "carrot"
+  },
+  {
+    "russian_word": "торт",
+    "english_word": "cake"
+  },
+  {
+    "russian_word": "пирог",
+    "english_word": "pie"
+  },
+  {
+    "russian_word": "конфета",
+    "english_word": "candy"
+  },
+  {
+    "russian_word": "мороженое",
+    "english_word": "ice cream"
+  },
+  {
+    "russian_word": "чай",
+    "english_word": "tea"
+  },
+  {
+    "russian_word": "кофе",
+    "english_word": "coffee"
+  },
+  {
+    "russian_word": "сок",
+    "english_word": "juice"
+  },
+  {
+    "russian_word": "вино",
+    "english_word": "wine"
+  },
+  {
+    "russian_word": "пиво",
+    "english_word": "beer"
+  },
+  {
+    "russian_word": "завтрак",
+    "english_word": "breakfast"
+  },
+  {
+    "russian_word": "обед",
+    "english_word": "lunch"
+  },
+  {
+    "russian_word": "ужин",
+    "english_word": "dinner"
+  },
+  {
+    "russian_word": "быть",
+    "english_word": "to be"
+  },
+  {
+    "russian_word": "иметь",
+    "english_word": "to have"
+  },
+  {
+    "russian_word": "делать",
+    "english_word": "to do"
+  },
+  {
+    "russian_word": "идти",
+    "english_word": "to go"
+  },
+  {
+    "russian_word": "приходить",
+    "english_word": "to come"
+  },
+  {
+    "russian_word": "бежать",
+    "english_word": "to run"
+  },
+  {
+    "russian_word": "ходить",
+    "english_word": "to walk"
+  },
+  {
+    "russian_word": "летать",
+    "english_word": "to fly"
+  },
+  {
+    "russian_word": "плавать",
+    "english_word": "to swim"
+  },
+  {
+    "russian_word": "сидеть",
+    "english_word": "to sit"
+  },
+  {
+    "russian_word": "стоять",
+    "english_word": "to stand"
+  },
+  {
+    "russian_word": "лежать",
+    "english_word": "to lie"
+  },
+  {
+    "russian_word": "спать",
+    "english_word": "to sleep"
+  },
+  {
+    "russian_word": "просыпаться",
+    "english_word": "to wake up"
+  },
+  {
+    "russian_word": "работать",
+    "english_word": "to work"
+  },
+  {
+    "russian_word": "отдыхать",
+    "english_word": "to rest"
+  },
+  {
+    "russian_word": "играть",
+    "english_word": "to play"
+  },
+  {
+    "russian_word": "читать",
+    "english_word": "to read"
+  },
+  {
+    "russian_word": "писать",
+    "english_word": "to write"
+  },
+  {
+    "russian_word": "говорить",
+    "english_word": "to speak"
+  },
+  {
+    "russian_word": "слушать",
+    "english_word": "to listen"
+  },
+  {
+    "russian_word": "слышать",
+    "english_word": "to hear"
+  },
+  {
+    "russian_word": "смотреть",
+    "english_word": "to look"
+  },
+  {
+    "russian_word": "видеть",
+    "english_word": "to see"
+  },
+  {
+    "russian_word": "думать",
+    "english_word": "to think"
+  },
+  {
+    "russian_word": "знать",
+    "english_word": "to know"
+  },
+  {
+    "russian_word": "понимать",
+    "english_word": "to understand"
+  },
+  {
+    "russian_word": "помнить",
+    "english_word": "to remember"
+  },
+  {
+    "russian_word": "забывать",
+    "english_word": "to forget"
+  },
+  {
+    "russian_word": "учиться",
+    "english_word": "to study"
+  },
+  {
+    "russian_word": "учить",
+    "english_word": "to teach"
+  },
+  {
+    "russian_word": "спрашивать",
+    "english_word": "to ask"
+  },
+  {
+    "russian_word": "отвечать",
+    "english_word": "to answer"
+  },
+  {
+    "russian_word": "помогать",
+    "english_word": "to help"
+  },
+  {
+    "russian_word": "любить",
+    "english_word": "to love"
+  },
+  {
+    "russian_word": "нравиться",
+    "english_word": "to like"
+  },
+  {
+    "russian_word": "ненавидеть",
+    "english_word": "to hate"
+  },
+  {
+    "russian_word": "хотеть",
+    "english_word": "to want"
+  },
+  {
+    "russian_word": "нуждаться",
+    "english_word": "to need"
+  },
+  {
+    "russian_word": "пробовать",
+    "english_word": "to try"
+  },
+  {
+    "russian_word": "начинать",
+    "english_word": "to begin"
+  },
+  {
+    "russian_word": "заканчивать",
+    "english_word": "to finish"
+  },
+  {
+    "russian_word": "останавливаться",
+    "english_word": "to stop"
+  },
+  {
+    "russian_word": "ждать",
+    "english_word": "to wait"
+  },
+  {
+    "russian_word": "искать",
+    "english_word": "to look for"
+  },
+  {
+    "russian_word": "находить",
+    "english_word": "to find"
+  },
+  {
+    "russian_word": "терять",
+    "english_word": "to lose"
+  },
+  {
+    "russian_word": "покупать",
+    "english_word": "to buy"
+  },
+  {
+    "russian_word": "продавать",
+    "english_word": "to sell"
+  },
+  {
+    "russian_word": "платить",
+    "english_word": "to pay"
+  },
+  {
+    "russian_word": "открывать",
+    "english_word": "to open"
+  },
+  {
+    "russian_word": "закрывать",
+    "english_word": "to close"
+  },
+  {
+    "russian_word": "давать",
+    "english_word": "to give"
+  },
+  {
+    "russian_word": "брать",
+    "english_word": "to take"
+  },
+  {
+    "russian_word": "приносить",
+    "english_word": "to bring"
+  },
+  {
+    "russian_word": "отправлять",
+    "english_word": "to send"
+  },
+  {
+    "russian_word": "получать",
+    "english_word": "to receive"
+  },
+  {
+    "russian_word": "бросать",
+    "english_word": "to throw"
+  },
+  {
+    "russian_word": "ловить",
+    "english_word": "to catch"
+  },
+  {
+    "russian_word": "держать",
+    "english_word": "to hold"
+  },
+  {
+    "russian_word": "касаться",
+    "english_word": "to touch"
+  },
+  {
+    "russian_word": "ломать",
+    "english_word": "to break"
+  },
+  {
+    "russian_word": "чинить",
+    "english_word": "to fix"
+  },
+  {
+    "russian_word": "мыть",
+    "english_word": "to wash"
+  },
+  {
+    "russian_word": "чистить",
+    "english_word": "to clean"
+  },
+  {
+    "russian_word": "готовить",
+    "english_word": "to cook"
+  },
+  {
+    "russian_word": "есть",
+    "english_word": "to eat"
+  },
+  {
+    "russian_word": "пить",
+    "english_word": "to drink"
+  },
+  {
+    "russian_word": "ехать",
+    "english_word": "to drive"
+  },
+  {
+    "russian_word": "ездить",
+    "english_word": "to ride"
+  },
+  {
+    "russian_word": "звонить",
+    "english_word": "to call"
+  },
+  {
+    "russian_word": "показывать",
+    "english_word": "to show"
+  },
+  {
+    "russian_word": "объяснять",
+    "english_word": "to explain"
+  },
+  {
+    "russian_word": "решать",
+    "english_word": "to decide"
+  },
+  {
+    "russian_word": "выбирать",
+    "english_word": "to choose"
+  },
+  {
+    "russian_word": "менять",
+    "english_word": "to change"
+  },
+  {
+    "russian_word": "жить",
+    "english_word": "to live"
+  },
+  {
+    "russian_word": "умирать",
+    "english_word": "to die"
+  },
+  {
+    "russian_word": "рождаться",
+    "english_word": "to be born"
+  },
+  {
+    "russian_word": "расти",
+    "english_word": "to grow"
+  },
+  {
+    "russian_word": "строить",
+    "english_word": "to build"
+  },
+  {
+    "russian_word": "смеяться",
+    "english_word": "to laugh"
+  },
+  {
+    "russian_word": "плакать",
+    "english_word": "to cry"
+  },
+  {
+    "russian_word": "улыбаться",
+    "english_word": "to smile"
+  },
+  {
+    "russian_word": "петь",
+    "english_word": "to sing"
+  },
+  {
+    "russian_word": "танцевать",
+    "english_word": "to dance"
+  },
+  {
+    "russian_word": "рисовать",
+    "english_word": "to draw"
+  },
+  {
+    "russian_word": "считать",
+    "english_word": "to count"
+  },
+  {
+    "russian_word": "выигрывать",
+    "english_word": "to win"
+  },
+  {
+    "russian_word": "большой",
+    "english_word": "big"
+  },
+  {
+    "russian_word": "маленький",
+    "english_word": "small"
+  },
+  {
+    "russian_word": "новый",
+    "english_word": "new"
+  },
+  {
+    "russian_word": "старый",
+    "english_word": "old"
+  },
+  {
+    "russian_word": "хороший",
+    "english_word": "good"
+  },
+  {
+    "russian_word": "плохой",
+    "english_word": "bad"
+  },
+  {
+    "russian_word": "красивый",
+    "english_word": "beautiful"
+  },
+  {
+    "russian_word": "некрасивый",
+    "english_word": "ugly"
+  },
+  {
+    "russian_word": "счастливый",
+    "english_word": "happy"
+  },
+  {
+    "russian_word": "грустный",
+    "english_word": "sad"
+  },
+  {
+    "russian_word": "злой",
+    "english_word": "angry"
+  },
+  {
+    "russian_word": "спокойный",
+    "english_word": "calm"
+  },
+  {
+    "russian_word": "быстрый",
+    "english_word": "fast"
+  },
+  {
+    "russian_word": "медленный",
+    "english_word": "slow"
+  },
+  {
+    "russian_word": "горячий",
+    "english_word": "hot"
+  },
+  {
+    "russian_word": "холодный",
+    "english_word": "cold"
+  },
+  {
+    "russian_word": "тёплый",
+    "english_word": "warm"
+  },
+  {
+    "russian_word": "прохладный",
+    "english_word": "cool"
+  },
+  {
+    "russian_word": "лёгкий",
+    "english_word": "easy"
+  },
+  {
+    "russian_word": "трудный",
+    "english_word": "difficult"
+  },
+  {
+    "russian_word": "простой",
+    "english_word": "simple"
+  },
+  {
+    "russian_word": "тяжёлый",
+    "english_word": "heavy"
+  },
+  {
+    "russian_word": "светлый",
+    "english_word": "bright"
+  },
+  {
+    "russian_word": "тёмный",
+    "english_word": "dark"
+  },
+  {
+    "russian_word": "дорогой",
+    "english_word": "expensive"
+  },
+  {
+    "russian_word": "дешёвый",
+    "english_word": "cheap"
+  },
+  {
+    "russian_word": "богатый",
+    "english_word": "rich"
+  },
+  {
+    "russian_word": "бедный",
+    "english_word": "poor"
+  },
+  {
+    "russian_word": "сильный",
+    "english_word": "strong"
+  },
+  {
+    "russian_word": "слабый",
+    "english_word": "weak"
+  },
+  {
+    "russian_word": "молодой",
+    "english_word": "young"
+  },
+  {
+    "russian_word": "высокий",
+    "english_word": "tall"
+  },
+  {
+    "russian_word": "низкий",
+    "english_word": "low"
+  },
+  {
+    "russian_word": "глубокий",
+    "english_word": "deep"
+  },
+  {
+    "russian_word": "широкий",
+    "english_word": "wide"
+  },
+  {
+    "russian_word": "узкий",
+    "english_word": "narrow"
+  },
+  {
+    "russian_word": "длинный",
+    "english_word": "long"
+  },
+  {
+    "russian_word": "короткий",
+    "english_word": "short"
+  },
+  {
+    "russian_word": "сухой",
+    "english_word": "dry"
+  },
+  {
+    "russian_word": "мокрый",
+    "english_word": "wet"
+  },
+  {
+    "russian_word": "чистый",
+    "english_word": "clean"
+  },
+  {
+    "russian_word": "грязный",
+    "english_word": "dirty"
+  },
+  {
+    "russian_word": "полный",
+    "english_word": "full"
+  },
+  {
+    "russian_word": "пустой",
+    "english_word": "empty"
+  },
+  {
+    "russian_word": "открытый",
+    "english_word": "open"
+  },
+  {
+    "russian_word": "закрытый",
+    "english_word": "closed"
+  },
+  {
+    "russian_word": "добрый",
+    "english_word": "kind"
+  },
+  {
+    "russian_word": "вежливый",
+    "english_word": "polite"
+  },
+  {
+    "russian_word": "умный",
+    "english_word": "smart"
+  },
+  {
+    "russian_word": "глупый",
+    "english_word": "stupid"
+  },
+  {
+    "russian_word": "смешной",
+    "english_word": "funny"
+  },
+  {
+    "russian_word": "скучный",
+    "english_word": "boring"
+  },
+  {
+    "russian_word": "интересный",
+    "english_word": "interesting"
+  },
+  {
+    "russian_word": "важный",
+    "english_word": "important"
+  },
+  {
+    "russian_word": "возможный",
+    "english_word": "possible"
+  },
+  {
+    "russian_word": "готовый",
+    "english_word": "ready"
+  },
+  {
+    "russian_word": "свободный",
+    "english_word": "free"
+  },
+  {
+    "russian_word": "занятый",
+    "english_word": "busy"
+  },
+  {
+    "russian_word": "голодный",
+    "english_word": "hungry"
+  },
+  {
+    "russian_word": "усталый",
+    "english_word": "tired"
+  },
+  {
+    "russian_word": "больной",
+    "english_word": "sick"
+  },
+  {
+    "russian_word": "здоровый",
+    "english_word": "healthy"
+  },
+  {
+    "russian_word": "последний",
+    "english_word": "last"
+  },
+  {
+    "russian_word": "следующий",
+    "english_word": "next"
+  },
+  {
+    "russian_word": "живой",
+    "english_word": "alive"
+  },
+  {
+    "russian_word": "мёртвый",
+    "english_word": "dead"
+  },
+  {
+    "russian_word": "мягкий",
+    "english_word": "soft"
+  },
+  {
+    "russian_word": "твёрдый",
+    "english_word": "hard"
+  },
+  {
+    "russian_word": "сладкий",
+    "english_word": "sweet"
+  },
+  {
+    "russian_word": "горький",
+    "english_word": "bitter"
+  },
+  {
+    "russian_word": "солёный",
+    "english_word": "salty"
+  },
+  {
+    "russian_word": "кислый",
+    "english_word": "sour"
+  },
+  {
+    "russian_word": "красный",
+    "english_word": "red"
+  },
+  {
+    "russian_word": "оранжевый",
+    "english_word": "orange"
+  },
+  {
+    "russian_word": "жёлтый",
+    "english_word": "yellow"
+  },
+  {
+    "russian_word": "зелёный",
+    "english_word": "green"
+  },
+  {
+    "russian_word": "голубой",
+    "english_word": "light blue"
+  },
+  {
+    "russian_word": "синий",
+    "english_word": "blue"
+  },
+  {
+    "russian_word": "фиолетовый",
+    "english_word": "purple"
+  },
+  {
+    "russian_word": "розовый",
+    "english_word": "pink"
+  },
+  {
+    "russian_word": "коричневый",
+    "english_word": "brown"
+  },
+  {
+    "russian_word": "чёрный",
+    "english_word": "black"
+  },
+  {
+    "russian_word": "белый",
+    "english_word": "white"
+  },
+  {
+    "russian_word": "серый",
+    "english_word": "grey"
+  },
+  {
+    "russian_word": "дом",
+    "english_word": "house"
+  },
+  {
+    "russian_word": "квартира",
+    "english_word": "apartment"
+  },
+  {
+    "russian_word": "комната",
+    "english_word": "room"
+  },
+  {
+    "russian_word": "кухня",
+    "english_word": "kitchen"
+  },
+  {
+    "russian_word": "ванная",
+    "english_word": "bathroom"
+  },
+  {
+    "russian_word": "спальня",
+    "english_word": "bedroom"
+  },
+  {
+    "russian_word": "дверь",
+    "english_word": "door"
+  },
+  {
+    "russian_word": "окно",
+    "english_word": "window"
+  },
+  {
+    "russian_word": "стена",
+    "english_word": "wall"
+  },
+  {
+    "russian_word": "пол",
+    "english_word": "floor"
+  },
+  {
+    "russian_word": "потолок",
+    "english_word": "ceiling"
+  },
+  {
+    "russian_word": "крыша",
+    "english_word": "roof"
+  },
+  {
+    "russian_word": "лестница",
+    "english_word": "stairs"
+  },
+  {
+    "russian_word": "стол",
+    "english_word": "table"
+  },
+  {
+    "russian_word": "стул",
+    "english_word": "chair"
+  },
+  {
+    "russian_word": "кровать",
+    "english_word": "bed"
+  },
+  {
+    "russian_word": "диван",
+    "english_word": "sofa"
+  },
+  {
+    "russian_word": "шкаф",
+    "english_word": "wardrobe"
+  },
+  {
+    "russian_word": "полка",
+    "english_word": "shelf"
+  },
+  {
+    "russian_word": "зеркало",
+    "english_word": "mirror"
+  },
+  {
+    "russian_word": "лампа",
+    "english_word": "lamp"
+  },
+  {
+    "russian_word": "свет",
+    "english_word": "light"
+  },
+  {
+    "russian_word": "ключ",
+    "english_word": "key"
+  },
+  {
+    "russian_word": "замок",
+    "english_word": "lock"
+  },
+  {
+    "russian_word": "часы",
+    "english_word": "clock"
+  },
+  {
+    "russian_word": "телефон",
+    "english_word": "phone"
+  },
+  {
+    "russian_word": "компьютер",
+    "english_word": "computer"
+  },
+  {
+    "russian_word": "телевизор",
+    "english_word": "TV"
+  },
+  {
+    "russian_word": "холодильник",
+    "english_word": "refrigerator"
+  },
+  {
+    "russian_word": "плита",
+    "english_word": "stove"
+  },
+  {
+    "russian_word": "ложка",
+    "english_word": "spoon"
+  },
+  {
+    "russian_word": "вилка",
+    "english_word": "fork"
+  },
+  {
+    "russian_word": "нож",
+    "english_word": "knife"
+  },
+  {
+    "russian_word": "тарелка",
+    "english_word": "plate"
+  },
+  {
+    "russian_word": "чашка",
+    "english_word": "cup"
+  },
+  {
+    "russian_word": "стакан",
+    "english_word": "glass"
+  },
+  {
+    "russian_word": "бутылка",
+    "english_word": "bottle"
+  },
+  {
+    "russian_word": "сумка",
+    "english_word": "bag"
+  },
+  {
+    "russian_word": "кошелёк",
+    "english_word": "wallet"
+  },
+  {
+    "russian_word": "деньги",
+    "english_word": "money"
+  },
+  {
+    "russian_word": "одежда",
+    "english_word": "clothes"
+  },
+  {
+    "russian_word": "рубашка",
+    "english_word": "shirt"
+  },
+  {
+    "russian_word": "футболка",
+    "english_word": "T-shirt"
+  },
+  {
+    "russian_word": "брюки",
+    "english_word": "trousers"
+  },
+  {
+    "russian_word": "обувь",
+    "english_word": "shoes"
+  },
+  {
+    "russian_word": "носки",
+    "english_word": "socks"
+  },
+  {
+    "russian_word": "шапка",
+    "english_word": "hat"
+  },
+  {
+    "russian_word": "пальто",
+    "english_word": "coat"
+  },
+  {
+    "russian_word": "платье",
+    "english_word": "dress"
+  },
+  {
+    "russian_word": "очки",
+    "english_word": "glasses"
+  },
+  {
+    "russian_word": "полотенце",
+    "english_word": "towel"
+  },
+  {
+    "russian_word": "мыло",
+    "english_word": "soap"
+  },
+  {
+    "russian_word": "зубная щётка",
+    "english_word": "toothbrush"
+  },
+  {
+    "russian_word": "книга",
+    "english_word": "book"
+  },
+  {
+    "russian_word": "газета",
+    "english_word": "newspaper"
+  },
+  {
+    "russian_word": "журнал",
+    "english_word": "magazine"
+  },
+  {
+    "russian_word": "ручка",
+    "english_word": "pen"
+  },
+  {
+    "russian_word": "карандаш",
+    "english_word": "pencil"
+  },
+  {
+    "russian_word": "бумага",
+    "english_word": "paper"
+  },
+  {
+    "russian_word": "письмо",
+    "english_word": "letter"
+  },
+  {
+    "russian_word": "подарок",
+    "english_word": "gift"
+  },
+  {
+    "russian_word": "игрушка",
+    "english_word": "toy"
+  },
+  {
+    "russian_word": "город",
+    "english_word": "city"
+  },
+  {
+    "russian_word": "деревня",
+    "english_word": "village"
+  },
+  {
+    "russian_word": "улица",
+    "english_word": "street"
+  },
+  {
+    "russian_word": "площадь",
+    "english_word": "square"
+  },
+  {
+    "russian_word": "парк",
+    "english_word": "park"
+  },
+  {
+    "russian_word": "магазин",
+    "english_word": "shop"
+  },
+  {
+    "russian_word": "рынок",
+    "english_word": "market"
+  },
+  {
+    "russian_word": "аптека",
+    "english_word": "pharmacy"
+  },
+  {
+    "russian_word": "больница",
+    "english_word": "hospital"
+  },
+  {
+    "russian_word": "школа",
+    "english_word": "school"
+  },
+  {
+    "russian_word": "университет",
+    "english_word": "university"
+  },
+  {
+    "russian_word": "библиотека",
+    "english_word": "library"
+  },
+  {
+    "russian_word": "музей",
+    "english_word": "museum"
+  },
+  {
+    "russian_word": "театр",
+    "english_word": "theatre"
+  },
+  {
+    "russian_word": "кино",
+    "english_word": "cinema"
+  },
+  {
+    "russian_word": "ресторан",
+    "english_word": "restaurant"
+  },
+  {
+    "russian_word": "кафе",
+    "english_word": "cafe"
+  },
+  {
+    "russian_word": "бар",
+    "english_word": "bar"
+  },
+  {
+    "russian_word": "отель",
+    "english_word": "hotel"
+  },
+  {
+    "russian_word": "банк",
+    "english_word": "bank"
+  },
+  {
+    "russian_word": "почта",
+    "english_word": "post office"
+  },
+  {
+    "russian_word": "полиция",
+    "english_word": "police"
+  },
+  {
+    "russian_word": "вокзал",
+    "english_word": "station"
+  },
+  {
+    "russian_word": "аэропорт",
+    "english_word": "airport"
+  },
+  {
+    "russian_word": "остановка",
+    "english_word": "bus stop"
+  },
+  {
+    "russian_word": "дорога",
+    "english_word": "road"
+  },
+  {
+    "russian_word": "мост",
+    "english_word": "bridge"
+  },
+  {
+    "russian_word": "светофор",
+    "english_word": "traffic light"
+  },
+  {
+    "russian_word": "перекрёсток",
+    "english_word": "crossroads"
+  },
+  {
+    "russian_word": "машина",
+    "english_word": "car"
+  },
+  {
+    "russian_word": "автобус",
+    "english_word": "bus"
+  },
+  {
+    "russian_word": "поезд",
+    "english_word": "train"
+  },
+  {
+    "russian_word": "самолёт",
+    "english_word": "plane"
+  },
+  {
+    "russian_word": "корабль",
+    "english_word": "ship"
+  },
+  {
+    "russian_word": "велосипед",
+    "english_word": "bicycle"
+  },
+  {
+    "russian_word": "мотоцикл",
+    "english_word": "motorcycle"
+  },
+  {
+    "russian_word": "такси",
+    "english_word": "taxi"
+  },
+  {
+    "russian_word": "метро",
+    "english_word": "metro"
+  },
+  {
+    "russian_word": "билет",
+    "english_word": "ticket"
+  },
+  {
+    "russian_word": "водитель",
+    "english_word": "driver"
+  },
+  {
+    "russian_word": "пассажир",
+    "english_word": "passenger"
+  },
+  {
+    "russian_word": "центр",
+    "english_word": "center"
+  },
+  {
+    "russian_word": "вход",
+    "english_word": "entrance"
+  },
+  {
+    "russian_word": "выход",
+    "english_word": "exit"
+  },
+  {
+    "russian_word": "адрес",
+    "english_word": "address"
+  },
+  {
+    "russian_word": "карта",
+    "english_word": "map"
+  },
+  {
+    "russian_word": "время",
+    "english_word": "time"
+  },
+  {
+    "russian_word": "час",
+    "english_word": "hour"
+  },
+  {
+    "russian_word": "минута",
+    "english_word": "minute"
+  },
+  {
+    "russian_word": "секунда",
+    "english_word": "second"
+  },
+  {
+    "russian_word": "день",
+    "english_word": "day"
+  },
+  {
+    "russian_word": "ночь",
+    "english_word": "night"
+  },
+  {
+    "russian_word": "утро",
+    "english_word": "morning"
+  },
+  {
+    "russian_word": "вечер",
+    "english_word": "evening"
+  },
+  {
+    "russian_word": "полдень",
+    "english_word": "noon"
+  },
+  {
+    "russian_word": "полночь",
+    "english_word": "midnight"
+  },
+  {
+    "russian_word": "сегодня",
+    "english_word": "today"
+  },
+  {
+    "russian_word": "вчера",
+    "english_word": "yesterday"
+  },
+  {
+    "russian_word": "завтра",
+    "english_word": "tomorrow"
+  },
+  {
+    "russian_word": "неделя",
+    "english_word": "week"
+  },
+  {
+    "russian_word": "месяц",
+    "english_word": "month"
+  },
+  {
+    "russian_word": "год",
+    "english_word": "year"
+  },
+  {
+    "russian_word": "век",
+    "english_word": "century"
+  },
+  {
+    "russian_word": "понедельник",
+    "english_word": "Monday"
+  },
+  {
+    "russian_word": "вторник",
+    "english_word": "Tuesday"
+  },
+  {
+    "russian_word": "среда",
+    "english_word": "Wednesday"
+  },
+  {
+    "russian_word": "четверг",
+    "english_word": "Thursday"
+  },
+  {
+    "russian_word": "пятница",
+    "english_word": "Friday"
+  },
+  {
+    "russian_word": "суббота",
+    "english_word": "Saturday"
+  },
+  {
+    "russian_word": "воскресенье",
+    "english_word": "Sunday"
+  },
+  {
+    "russian_word": "январь",
+    "english_word": "January"
+  },
+  {
+    "russian_word": "февраль",
+    "english_word": "February"
+  },
+  {
+    "russian_word": "март",
+    "english_word": "March"
+  },
+  {
+    "russian_word": "апрель",
+    "english_word": "April"
+  },
+  {
+    "russian_word": "май",
+    "english_word": "May"
+  },
+  {
+    "russian_word": "июнь",
+    "english_word": "June"
+  },
+  {
+    "russian_word": "июль",
+    "english_word": "July"
+  },
+  {
+    "russian_word": "август",
+    "english_word": "August"
+  },
+  {
+    "russian_word": "сентябрь",
+    "english_word": "September"
+  },
+  {
+    "russian_word": "октябрь",
+    "english_word": "October"
+  },
+  {
+    "russian_word": "ноябрь",
+    "english_word": "November"
+  },
+  {
+    "russian_word": "декабрь",
+    "english_word": "December"
+  },
+  {
+    "russian_word": "весна",
+    "english_word": "spring"
+  },
+  {
+    "russian_word": "лето",
+    "english_word": "summer"
+  },
+  {
+    "russian_word": "осень",
+    "english_word": "autumn"
+  },
+  {
+    "russian_word": "зима",
+    "english_word": "winter"
+  },
+  {
+    "russian_word": "рано",
+    "english_word": "early"
+  },
+  {
+    "russian_word": "поздно",
+    "english_word": "late"
+  },
+  {
+    "russian_word": "всегда",
+    "english_word": "always"
+  },
+  {
+    "russian_word": "часто",
+    "english_word": "often"
+  },
+  {
+    "russian_word": "иногда",
+    "english_word": "sometimes"
+  },
+  {
+    "russian_word": "никогда",
+    "english_word": "never"
+  },
+  {
+    "russian_word": "сейчас",
+    "english_word": "now"
+  },
+  {
+    "russian_word": "потом",
+    "english_word": "later"
+  },
+  {
+    "russian_word": "давно",
+    "english_word": "long ago"
+  },
+  {
+    "russian_word": "скоро",
+    "english_word": "soon"
+  },
+  {
+    "russian_word": "небо",
+    "english_word": "sky"
+  },
+  {
+    "russian_word": "солнце",
+    "english_word": "sun"
+  },
+  {
+    "russian_word": "луна",
+    "english_word": "moon"
+  },
+  {
+    "russian_word": "звезда",
+    "english_word": "star"
+  },
+  {
+    "russian_word": "облако",
+    "english_word": "cloud"
+  },
+  {
+    "russian_word": "дождь",
+    "english_word": "rain"
+  },
+  {
+    "russian_word": "снег",
+    "english_word": "snow"
+  },
+  {
+    "russian_word": "ветер",
+    "english_word": "wind"
+  },
+  {
+    "russian_word": "гроза",
+    "english_word": "storm"
+  },
+  {
+    "russian_word": "туман",
+    "english_word": "fog"
+  },
+  {
+    "russian_word": "радуга",
+    "english_word": "rainbow"
+  },
+  {
+    "russian_word": "огонь",
+    "english_word": "fire"
+  },
+  {
+    "russian_word": "дым",
+    "english_word": "smoke"
+  },
+  {
+    "russian_word": "воздух",
+    "english_word": "air"
+  },
+  {
+    "russian_word": "земля",
+    "english_word": "earth"
+  },
+  {
+    "russian_word": "море",
+    "english_word": "sea"
+  },
+  {
+    "russian_word": "океан",
+    "english_word": "ocean"
+  },
+  {
+    "russian_word": "река",
+    "english_word": "river"
+  },
+  {
+    "russian_word": "озеро",
+    "english_word": "lake"
+  },
+  {
+    "russian_word": "гора",
+    "english_word": "mountain"
+  },
+  {
+    "russian_word": "холм",
+    "english_word": "hill"
+  },
+  {
+    "russian_word": "лес",
+    "english_word": "forest"
+  },
+  {
+    "russian_word": "дерево",
+    "english_word": "tree"
+  },
+  {
+    "russian_word": "цветок",
+    "english_word": "flower"
+  },
+  {
+    "russian_word": "трава",
+    "english_word": "grass"
+  },
+  {
+    "russian_word": "лист",
+    "english_word": "leaf"
+  },
+  {
+    "russian_word": "поле",
+    "english_word": "field"
+  },
+  {
+    "russian_word": "песок",
+    "english_word": "sand"
+  },
+  {
+    "russian_word": "камень",
+    "english_word": "stone"
+  },
+  {
+    "russian_word": "остров",
+    "english_word": "island"
+  },
+  {
+    "russian_word": "пляж",
+    "english_word": "beach"
+  },
+  {
+    "russian_word": "волна",
+    "english_word": "wave"
+  },
+  {
+    "russian_word": "животное",
+    "english_word": "animal"
+  },
+  {
+    "russian_word": "кошка",
+    "english_word": "cat"
+  },
+  {
+    "russian_word": "собака",
+    "english_word": "dog"
+  },
+  {
+    "russian_word": "лошадь",
+    "english_word": "horse"
+  },
+  {
+    "russian_word": "корова",
+    "english_word": "cow"
+  },
+  {
+    "russian_word": "свинья",
+    "english_word": "pig"
+  },
+  {
+    "russian_word": "овца",
+    "english_word": "sheep"
+  },
+  {
+    "russian_word": "курица",
+    "english_word": "chicken"
+  },
+  {
+    "russian_word": "утка",
+    "english_word": "duck"
+  },
+  {
+    "russian_word": "мышь",
+    "english_word": "mouse"
+  },
+  {
+    "russian_word": "волк",
+    "english_word": "wolf"
+  },
+  {
+    "russian_word": "лиса",
+    "english_word": "fox"
+  },
+  {
+    "russian_word": "медведь",
+    "english_word": "bear"
+  },
+  {
+    "russian_word": "заяц",
+    "english_word": "hare"
+  },
+  {
+    "russian_word": "птица",
+    "english_word": "bird"
+  },
+  {
+    "russian_word": "насекомое",
+    "english_word": "insect"
+  },
+  {
+    "russian_word": "муха",
+    "english_word": "fly"
+  },
+  {
+    "russian_word": "бабочка",
+    "english_word": "butterfly"
+  },
+  {
+    "russian_word": "пчела",
+    "english_word": "bee"
+  },
+  {
+    "russian_word": "муравей",
+    "english_word": "ant"
+  },
+  {
+    "russian_word": "паук",
+    "english_word": "spider"
+  },
+  {
+    "russian_word": "змея",
+    "english_word": "snake"
+  },
+  {
+    "russian_word": "лягушка",
+    "english_word": "frog"
+  },
+  {
+    "russian_word": "любовь",
+    "english_word": "love"
+  },
+  {
+    "russian_word": "ненависть",
+    "english_word": "hatred"
+  },
+  {
+    "russian_word": "радость",
+    "english_word": "joy"
+  },
+  {
+    "russian_word": "счастье",
+    "english_word": "happiness"
+  },
+  {
+    "russian_word": "грусть",
+    "english_word": "sadness"
+  },
+  {
+    "russian_word": "страх",
+    "english_word": "fear"
+  },
+  {
+    "russian_word": "злость",
+    "english_word": "anger"
+  },
+  {
+    "russian_word": "надежда",
+    "english_word": "hope"
+  },
+  {
+    "russian_word": "мечта",
+    "english_word": "dream"
+  },
+  {
+    "russian_word": "идея",
+    "english_word": "idea"
+  },
+  {
+    "russian_word": "мысль",
+    "english_word": "thought"
+  },
+  {
+    "russian_word": "слово",
+    "english_word": "word"
+  },
+  {
+    "russian_word": "язык",
+    "english_word": "language"
+  },
+  {
+    "russian_word": "вопрос",
+    "english_word": "question"
+  },
+  {
+    "russian_word": "ответ",
+    "english_word": "answer"
+  },
+  {
+    "russian_word": "проблема",
+    "english_word": "problem"
+  },
+  {
+    "russian_word": "причина",
+    "english_word": "reason"
+  },
+  {
+    "russian_word": "цель",
+    "english_word": "goal"
+  },
+  {
+    "russian_word": "план",
+    "english_word": "plan"
+  },
+  {
+    "russian_word": "работа",
+    "english_word": "job"
+  },
+  {
+    "russian_word": "отдых",
+    "english_word": "rest"
+  },
+  {
+    "russian_word": "игра",
+    "english_word": "game"
+  },
+  {
+    "russian_word": "спорт",
+    "english_word": "sport"
+  },
+  {
+    "russian_word": "музыка",
+    "english_word": "music"
+  },
+  {
+    "russian_word": "песня",
+    "english_word": "song"
+  },
+  {
+    "russian_word": "фильм",
+    "english_word": "movie"
+  },
+  {
+    "russian_word": "история",
+    "english_word": "story"
+  },
+  {
+    "russian_word": "число",
+    "english_word": "number"
+  },
+  {
+    "russian_word": "цвет",
+    "english_word": "colour"
+  },
+  {
+    "russian_word": "форма",
+    "english_word": "shape"
+  },
+  {
+    "russian_word": "размер",
+    "english_word": "size"
+  },
+  {
+    "russian_word": "часть",
+    "english_word": "part"
+  },
+  {
+    "russian_word": "группа",
+    "english_word": "group"
+  },
+  {
+    "russian_word": "жизнь",
+    "english_word": "life"
+  },
+  {
+    "russian_word": "смерть",
+    "english_word": "death"
+  },
+  {
+    "russian_word": "мир",
+    "english_word": "world"
+  },
+  {
+    "russian_word": "страна",
+    "english_word": "country"
+  },
+  {
+    "russian_word": "правда",
+    "english_word": "truth"
+  },
+  {
+    "russian_word": "ложь",
+    "english_word": "lie"
+  },
+  {
+    "russian_word": "секрет",
+    "english_word": "secret"
+  },
+  {
+    "russian_word": "память",
+    "english_word": "memory"
+  },
+  {
+    "russian_word": "ум",
+    "english_word": "mind"
+  },
+  {
+    "russian_word": "сердце",
+    "english_word": "heart"
+  },
+  {
+    "russian_word": "душа",
+    "english_word": "soul"
+  },
+  {
+    "russian_word": "тело",
+    "english_word": "body"
+  },
+  {
+    "russian_word": "голова",
+    "english_word": "head"
+  },
+  {
+    "russian_word": "лицо",
+    "english_word": "face"
+  },
+  {
+    "russian_word": "глаз",
+    "english_word": "eye"
+  },
+  {
+    "russian_word": "ухо",
+    "english_word": "ear"
+  },
+  {
+    "russian_word": "нос",
+    "english_word": "nose"
+  },
+  {
+    "russian_word": "рот",
+    "english_word": "mouth"
+  },
+  {
+    "russian_word": "рука",
+    "english_word": "hand"
+  },
+  {
+    "russian_word": "нога",
+    "english_word": "leg"
+  },
+  {
+    "russian_word": "палец",
+    "english_word": "finger"
+  },
+  {
+    "russian_word": "зуб",
+    "english_word": "tooth"
+  },
+  {
+    "russian_word": "волосы",
+    "english_word": "hair"
+  },
+  {
+    "russian_word": "кожа",
+    "english_word": "skin"
+  },
+  {
+    "russian_word": "кровь",
+    "english_word": "blood"
+  },
+  {
+    "russian_word": "болезнь",
+    "english_word": "illness"
+  },
+  {
+    "russian_word": "лекарство",
+    "english_word": "medicine"
+  },
+  {
+    "russian_word": "врач",
+    "english_word": "doctor"
+  },
+  {
+    "russian_word": "здоровье",
+    "english_word": "health"
+  },
+  {
+    "russian_word": "сила",
+    "english_word": "power"
+  },
+  {
+    "russian_word": "энергия",
+    "english_word": "energy"
+  },
+  {
+    "russian_word": "путь",
+    "english_word": "way"
+  },
+  {
+    "russian_word": "конец",
+    "english_word": "end"
+  },
+  {
+    "russian_word": "начало",
+    "english_word": "beginning"
+  },
+  {
+    "russian_word": "середина",
+    "english_word": "middle"
+  },
+  {
+    "russian_word": "сторона",
+    "english_word": "side"
+  },
+  {
+    "russian_word": "точка",
+    "english_word": "point"
+  },
+  {
+    "russian_word": "пример",
+    "english_word": "example"
+  },
+  {
+    "russian_word": "правило",
+    "english_word": "rule"
+  },
+  {
+    "russian_word": "закон",
+    "english_word": "law"
+  },
+  {
+    "russian_word": "выбор",
+    "english_word": "choice"
+  },
+  {
+    "russian_word": "шанс",
+    "english_word": "chance"
+  },
+  {
+    "russian_word": "удача",
+    "english_word": "luck"
+  }
+]
