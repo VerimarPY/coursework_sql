@@ -13,6 +13,7 @@ import json
 
 
 from dotenv import load_dotenv
+from psycopg2 import sql
 
 
 load_dotenv()
@@ -65,7 +66,8 @@ class DataBase:
                         VALUES ({'%s, ' * (len(data) - 1)} %s) 
                         ON CONFLICT DO NOTHING
                         RETURNING {returning}
-                    ''', tuple(data.values()))
+                    ''', tuple(data.values())
+                    )
                     returning_value = cur.fetchone()
                     self.conn.commit() 
                     return returning_value
@@ -73,7 +75,8 @@ class DataBase:
                     cur.execute(f''' 
                         INSERT INTO {name_table}({str_column})
                         VALUES ({'%s, ' * (len(data) - 1)} %s)
-                    ''', tuple(data.values()))
+                    ''', tuple(data.values())
+                    )
                     self.conn.commit() 
                     print(f'Значение успешно добавлено.')
         except psycopg2.Error as e:
@@ -91,7 +94,8 @@ class DataBase:
             SELECT {column_id}
             FROM {name_table}
             WHERE {column} = %s
-            ''', (new_value,))
+            ''', (new_value,)
+            )
             id = cur.fetchone()
             if id is None:
                 dict_value = {f'{column}': new_value}
@@ -110,12 +114,14 @@ class DataBase:
                 cur.execute(f'''
                 SELECT {', '.join(column)}
                 FROM {name_table}
-                WHERE {where[0]} = %s''', (where[1],))
+                WHERE {where[0]} = %s''', (where[1],)
+                )
             else:
                 cur.execute(f'''
                     SELECT {', '.join(column)}
                     FROM {name_table}
-                    ''')
+                    '''
+                )
             tuple_word = cur.fetchall()
             for word in tuple_word:
                 dict_word = dict(zip(column, word))
@@ -124,7 +130,9 @@ class DataBase:
 
     def get_user_words(self, table_1: str, table_2: str, column: list, where: list):
         ''' 
-        Метод объединяет общие и персоналные слова и возвращает список словарей, в словари добавлен ключ 'word_type'(common/personal)
+        Метод объединяет общие и персоналные слова и возвращает список словарей, 
+        в словари добавлен ключ 'word_type'(common/personal) где common - значения из первой таблицы, 
+        personal - значения из второй таблицы
         '''
         list_1 = self.select_table(table_1, column)
         for dict_word in list_1:
@@ -134,34 +142,121 @@ class DataBase:
             dict_word['word_type'] = 'personal'
         return list_1 + list_2    
     
-    def add_personal_word(user_id, russian_word, english_word):
-        """
-        TODO: Добавить персональное слово для пользователя
-        Проверить, нет ли уже такого слова
-        Возвращает True/False
-        """
-        pass
+    def add_personal_word(self, name_table, user_id, russian_word, english_word):
+        with self.conn.cursor() as cur:
+            cur.execute(f''' 
+                SELECT 
+                    russian_word,
+                    english_word
+                FROM user_words
+                WHERE 
+                    user_id = %s AND russian_word = %s AND english_word = %s
+            ''', (user_id, russian_word, english_word)
+            )
+            word = cur.fetchone()
+            if word is None:
+                word_user = {'user_id': user_id, 'russian_word': russian_word, 'english_word': english_word}
+                self.add_table(name_table, word_user)
+                return True
+            else:
+                return False
 
-    def delete_personal_word(user_id, word_id):
-        """
-        TODO: Удалить персональное слово пользователя
-        Возвращает True/False
-        """
-        pass
+    def delete_personal_word(self, user_id, word_id):
+        with self.conn.cursor() as cur:
+            cur.rowcount
+            cur.execute(f''' 
+                SELECT id
+                FROM user_words
+                WHERE user_id = %s AND id = %s
+            ''', (user_id, word_id)
+            )
+            word = cur.fetchone()
+            if word is not None:
+                cur.execute(f''' 
+                    DELETE FROM user_words
+                    WHERE user_id = %s AND id = %s
+                ''', (user_id, word_id)
+                )
+                self.conn.commit()
+                return True
+            else:
+                return False
 
-    def update_stats(user_id, word_id, word_type, is_correct):
-        """
-        TODO: Обновить статистику изучения слова
-        """
-        pass
+    def update_stats(self, user_id, word_id, word_type, is_correct: bool):
+        with self.conn.cursor() as cur:
+            add_correct = 1 if is_correct else 0
+            column_value = (user_id, word_id, word_type)
+            cur.execute(
+                f"""
+                SELECT
+                    user_id,
+                    word_id,
+                    word_type
+                FROM learning_stats
+                WHERE user_id = %s AND word_id = %s AND word_type = %s
+                """, column_value
+            )
+            word = cur.fetchall()
+            if len(word) == 0:
+                cur.execute(f"""
+                    INSERT INTO learning_stats(user_id, word_id, word_type, correct_answers, total_attempts, last_reviewed)
+                    VALUES (%s, %s, %s, %s, 1, CURRENT_TIMESTAMP)
+                    """, (*column_value, add_correct)
+            )
+            else:
+                cur.execute(
+                f"""
+                UPDATE learning_stats
+                SET
+                correct_answers = correct_answers + {add_correct},
+                total_attempts = total_attempts + 1,
+                last_reviewed = CURRENT_TIMESTAMP
+                WHERE user_id = %s AND word_id = %s AND word_type = %s
+                """, column_value
+            )
+            self.conn.commit()
 
-    def get_statistics(user_id):
-        """
-        TODO: Получить статистику пользователя
-        Возвращает словарь со статистикой
-        """
-        pass
+    def update_stats(self, name_table, column: list, values: list, where: list):
+        with self.conn.cursor() as cur:
+            column_where = [c[0] for c in where]
+            value_where = [c[1] for c in where]
+            cur.execute(sql.SQL("SELECT {col} FROM {n_t} WHERE {wh}").format(
+                col=sql.Identifier(', '.join(column)),
+                n_t=sql.Identifier(name_table),
+                wh=sql.Identifier(' = %s AND '.join(column_where))
+            ), (*value_where,))
+            word = cur.fetchall()
+            if len(word) == 0:
+                cur.execute("INSERT INTO {n_t}({col}) VALUES ({val})".format(
+                    n_t=name_table,
+                    col=', '.join(column),
+                    val='%s, ' * len(values)
+                ), (*values,))
+            else:
+                cur.execute(sql.SQL("UPDATE {n_t} SET {val} WHERE {wh}").format(
+                    n_t=name_table,
+                    val=values,
+                    wh=sql.Identifier(' = %s AND '.join(column_where))
+                ),(*value_where,))
+            self.conn.commit()
 
+
+    def get_statistics(self, name_table, column: list, where: list) -> dict:
+        """ 
+        Метод получения статистики, на вход ожидает название таблицы, список колонок и список из 2 элементов, 
+        где 1 элемент - колонка по которой проводить выборку, 2 элемент - значение
+        """
+        with self.conn.cursor() as cur:
+            cur.execute(
+                f"""
+                    SELECT {', '.join(column)}
+                    FROM {name_table}
+                    WHERE {where[0]} = %s
+                """,(where[1],)
+            )
+            stats = cur.fetchall()  
+            stats = dict(zip(column, stats)) 
+            print(stats)
 
 # ============================================================
 # ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
@@ -270,7 +365,13 @@ def main():
     list_column_learning_stats = [
         'id SERIAL PRIMARY KEY',
         'user_id INTEGER NOT NULL',
-        'FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE'
+        'word_id INTEGER NOT NULL',
+        "word_type VARCHAR(15) CHECK (word_type = 'common' OR word_type = 'personal') NOT NULL",
+        'correct_answers INTEGER NOT NULL DEFAULT 0',
+        'total_attempts INTEGER NOT NULL DEFAULT 0',
+        'last_reviewed TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP',
+        'FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE',
+        'UNIQUE(user_id, word_id, word_type)'
     ]
     db = DataBase('english_card', 'postgres', password)
     db.create_table('users', list_column_users)
@@ -286,6 +387,7 @@ def main():
         print(f'Значение успешно добавлено: {id_word}')
     id_name = db.get_id_table('users', 'username', 'Anton', 'id')
     print(id_name)
+    db.get_statistics(2)
 
 
     db.close()    
