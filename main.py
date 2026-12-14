@@ -98,10 +98,16 @@ class DataBase:
             )
             id = cur.fetchone()
             if id is None:
-                dict_value = {f'{column}': new_value}
-                return self.add_table(name_table, dict_value, column_id)
-            else: 
-                return id
+                cur.execute(f'''
+                    INSERT INTO {name_table} ({column})
+                    VALUES (%s)
+                    RETURNING {column_id}
+                ''', (new_value,))
+                new_id = cur.fetchone()
+                self.conn.commit()
+                return new_id[0]
+            else:
+                return id[0]
 
     def select_table(self, name_table:str, column:list, where:list=None) -> list:
         '''
@@ -216,34 +222,41 @@ class DataBase:
             )
             self.conn.commit()
 
-    def get_statistics(self, name_table, column: list, where: list) -> dict:
-        """ 
-        Метод получения статистики, на вход ожидает название таблицы, список колонок и список из 2 элементов, 
-        где 1 элемент - колонка по которой проводить выборку, 2 элемент - значение
-        """
+    def get_statistics(self, user_id):
+        """ метод возвращает общую статистику пользователя """
         with self.conn.cursor() as cur:
-            cur.execute(
-                f"""
-                    SELECT {', '.join(column)}
-                    FROM {name_table}
-                    WHERE {where[0]} = %s
-                """,(where[1],)
-            )
-            stats = cur.fetchone()  
-            stats = dict(zip(column, stats)) 
-            print(stats)
+            cur.execute("""
+                SELECT 
+                    COUNT(*) AS studied_words,
+                    COALESCE(SUM(total_attempts), 0) AS total_attempts,
+                    COALESCE(SUM(correct_answers), 0) AS correct_answers
+                FROM learning_stats
+                WHERE user_id = %s
+            """, (user_id,))
+            summ = cur.fetchone()
+
+            cur.execute("""
+                SELECT word_id, word_type, correct_answers, total_attempts, last_reviewed
+                FROM learning_stats
+                WHERE user_id = %s
+                ORDER BY last_reviewed DESC
+                LIMIT 10
+            """, (user_id,))
+            history = cur.fetchall()
+            
+        return summ, history
 
 # ============================================================
 # ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
 # ============================================================
 
-    """
-    TODO: Сгенерировать 4 варианта ответа для викторины
-    Один вариант - правильный перевод, остальные - случайные слова из словаря
-    Если слов не хватает, можно добавить слова-заглушки
-    """
-    pass
-
+def create_random_words(correct_word, all_words):
+    """ функция создания 4 вариантов слов, 1 правильный и 3 случайные"""
+    words = [w['english_word'] for w in all_words if w['english_word'] != correct_word]
+    random_words = random.sample(words, 3)
+    random_words.append(correct_word)
+    random.shuffle(random_words)
+    return random_words
 
 # ============================================================
 # ИНТЕРФЕЙС ПРИЛОЖЕНИЯ (НЕОБХОДИМО ДОРАБОТАТЬ)
@@ -272,91 +285,128 @@ def render_study_tab(words, db):
         if st.session_state.correct:
             st.success('Правильно, молодец!')
         else:
-            st.error('Неверно. Попробуй еще раз!')  
-        del st.session_state.correct    
+            st.error('Неверно. Попробуй еще раз!')
+        del st.session_state.correct
+    if 'current_word' not in st.session_state:
+        st.session_state.current_word = random.choice(words)
+        st.session_state.options = create_random_words(
+            st.session_state.current_word['english_word'], words
+        )
+    if st.button('Следующее слово'):
+        del st.session_state.current_word
+        del st.session_state.options
+        st.rerun()
 
-    random_words = random.choice(words)
-    correct_word = random_words['english_word']
-    four_word = [word['english_word'] for word in random.sample(words, 3)]
-    four_word.append(correct_word)
-    random.shuffle(four_word)
+    current = st.session_state.current_word
+    correct_word = current['english_word']
 
-    st.write(f'Выберете правильный перевод слова {random_words["russian_word"]}')
-    col = st.columns(4)
-    for i, word in enumerate(four_word):
-        with col[i]:
-            if st.button(word):
-                if word == correct_word:
-                    st.session_state.correct = True
-                    db.update_stats(
-                        st.session_state.user_id, 
-                        random_words['id'], 
-                        random_words['word_type'], 
-                        word == correct_word
-                    )
-                    st.rerun()
-                else:
-                    st.session_state.correct = False 
-                    db.update_stats(
-                        st.session_state.user_id, 
-                        random_words['id'], 
-                        random_words['word_type'], 
-                        word == correct_word
-                    )
-                    st.rerun()
-
-
-def render_add_word_tab():
-    """
-    TODO: Реализовать вкладку добавления слова
-    - Поле для ввода слова на русском
-    - Поле для ввода перевода
-    - Кнопка добавления
-    - Уведомление об успешном добавлении
-    """
-    pass
+    st.subheader(f'Выберите правильный перевод слова: {current["russian_word"]}')
+    cols = st.columns(4)
+    for i, word in enumerate(st.session_state.options):
+        with cols[i]:
+            if st.button(word, key=f"opt_{i}", use_container_width=True):
+                is_right = (word == correct_word)
+                st.session_state.correct = is_right
+                db.update_stats(
+                    st.session_state.user_id,
+                    current['id'],
+                    current['word_type'],
+                    is_right
+                )
+                if is_right:
+                    del st.session_state.current_word
+                    del st.session_state.options
+                st.rerun()
 
 
-def render_delete_word_tab(words):
-    """
-    TODO: Реализовать вкладку удаления слова
-    - Выпадающий список с персональными словами пользователя
-    - Кнопка удаления
-    - Подтверждение удаления
-    """
-    pass
+def render_add_word_tab(db):
+    """ функция добвляет персональное слово, если оно в диапазоне от 1 до 50 символов"""
+    if 'new_word' in st.session_state:
+        if st.session_state.new_word == 'success':
+            st.success('Слово успешно добавлено')
+            del st.session_state.new_word
+        elif st.session_state.new_word == 'exist':
+            st.warning('Такое слово уже существует')
+            del st.session_state.new_word
+        else:    
+            st.error('Недопустимая длинна слова. Введите слово от 1 до 50 символов.')
+            del st.session_state.new_word
+
+    ru_word = st.text_input('Русское слово', placeholder='Введите слово на русском')
+    en_word = st.text_input('Английское слово', placeholder='Введите слово на английском')
+
+    if st.button('Добавить слово'):
+        if len(ru_word) < 1 or len(ru_word) > 50 or len(en_word) < 1 or len(en_word) > 50:
+            st.session_state.new_word = 'error'
+            st.rerun()
+            return
+        
+        result = db.add_personal_word('user_words', st.session_state.user_id, ru_word, en_word)
+        if result:
+            st.session_state.new_word = 'success'
+        else: 
+            st.session_state.new_word = 'exist'
+        st.rerun()
 
 
-def render_statistics_tab(user_id):
-    """
-    TODO: Реализовать вкладку статистики (дополнительное требование)
-    - Количество изученных слов
-    - Количество попыток
-    - Процент правильных ответов
-    - История последних попыток
-    """
-    pass
+def render_delete_word_tab(words, db):
+    """ функция удаляет персональное слово"""
+    personal_words = [w for w in words if w['word_type'] == 'personal']
+    
+    if not personal_words:
+        st.warning("У вас нет слов для удаления")
+        return
+
+    dict_words = {f"{w['russian_word']} — {w['english_word']}": w['id'] for w in personal_words}
+    selected_label = st.selectbox("Выберите слово для удаления:", list(dict_words.keys()))
+    confirmation = st.checkbox("Подтверждаю удаление выбранного слова")
+    if st.button("Удалить слово", disabled=not confirmation):
+        word_id = dict_words[selected_label]
+        if db.delete_personal_word(st.session_state.user_id, word_id):
+            st.success(f"Слово «{selected_label}» удалено.")
+            st.rerun()
+        else:
+            st.error("Не удалось удалить слово.")
 
 
-def render_schema():
-    """
-    TODO: Реализовать отображение схемы базы данных (дополнительное требование)
-    """
-    pass
+def render_statistics_tab(user_id, db):
+    """ функция для отображения статистики"""
+    summ, history = db.get_statistics(user_id)
+    studied_words, total_attempts, correct_answers = summ
+    accuracy = (correct_answers / total_attempts) * 100 if total_attempts > 0 else 0
+
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Изучено слов", studied_words)
+    col2.metric("Всего попыток", total_attempts)
+    col3.metric("Точность ответов", f"{accuracy}%")
+
+    st.subheader("Последние попытки")
+    if history:
+        table_data = []
+        for row in history:
+            table_data.append({
+                "ID слова": row[0],
+                "Тип": row[1],
+                "Верно": row[2],
+                "Попыток": row[3],
+            })
+        st.table(table_data)
+    else:
+        st.warning("Статистика пустая. Начните изучать слова!")
 
 
 # ============================================================
 # ГЛАВНАЯ ФУНКЦИЯ
 # ============================================================
-
-def main():
+@st.cache_resource
+def init_database():
     password = os.getenv('PASSWORD_DB', 'postgres')
-    st.session_state.user_id
-    st.session_state.username = None
+    db = DataBase('english_card', 'postgres', password)
+
     list_column_users = [
         'id SERIAL PRIMARY KEY',
         'username VARCHAR(255) NOT NULL',
-        'password VARCHAR(255) NOT NULL',
+        'password VARCHAR(255)',
         'created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP'
     ]
     list_column_common_words = [
@@ -365,14 +415,14 @@ def main():
         'english_word VARCHAR(50) NOT NULL',
         'created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP',
         'UNIQUE(russian_word, english_word)'
-    ]     
+    ]
     list_column_user_words = [
         'id SERIAL PRIMARY KEY',
         'user_id INTEGER NOT NULL',
         'russian_word VARCHAR(50) NOT NULL',
         'english_word VARCHAR(50) NOT NULL',
         'created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP',
-        'FOREIGN KEY (user_id ) REFERENCES users(id) ON DELETE CASCADE',
+        'FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE',
         'UNIQUE(user_id, russian_word, english_word)'
     ]
     list_column_learning_stats = [
@@ -386,57 +436,51 @@ def main():
         'FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE',
         'UNIQUE(user_id, word_id, word_type)'
     ]
-    # db = DataBase('english_card', 'postgres', password)
-    # db.create_table('users', list_column_users)
-    # db.create_table('common_words', list_column_common_words)
-    # db.create_table('user_words', list_column_user_words)
-    # db.create_table('learning_stats', list_column_learning_stats)
-    # with open('words.json', encoding='utf-8') as f:
-    #     json_data = json.load(f)
-    # for data in json_data:
-    #     id_word = db.add_table('common_words', data, 'id')
-    #     if id_word is None:
-    #         continue
-    #     print(f'Значение успешно добавлено: {id_word}')
-    # id_name = db.get_id_table('users', 'username', 'Anton', 'id')
-    # print(id_name)
-    # db.get_statistics(2)
 
+    db.create_table('users', list_column_users)
+    db.create_table('common_words', list_column_common_words)
+    db.create_table('user_words', list_column_user_words)
+    db.create_table('learning_stats', list_column_learning_stats)
 
-    # db.close()    
-    """
-    Главная функция приложения
-    TODO: Реализовать основную логику:
-    1. Инициализация БД
-    2. Авторизация пользователя
-    3. Отображение вкладок с функционалом
-    4. Приветственное сообщение для неавторизованных пользователей
-    """
+    with open('words.json', encoding='utf-8') as f:
+        json_data = json.load(f)
+    for data in json_data:
+        db.add_table('common_words', data, 'id')
+
+    return db
+
+def main():
     
     st.title("📚 EnglishCard - Изучай английский с удовольствием!")
-    
-    # # TODO: Инициализация состояния сессии
-    # st.session_state.user_id
-    # st.session_state.username
-    
-    # # TODO: Инициализация БД
-    # init_database()
-    
-    # # TODO: Боковая панель с авторизацией
-    # render_sidebar()
-    
-    # # TODO: Основной контент в зависимости от авторизации
-    # if st.session_state.user_id:
-    #     words = get_user_words(st.session_state.user_id)
-    #     # Создание вкладок
-    #     tab1, tab2, tab3, tab4 = st.tabs(["📖 Изучение", "➕ Добавить слово", "🗑️ Удалить слово", "📊 Статистика"])
-    #     with tab1:
-    #         render_study_tab(words)
-    #     # ... остальные вкладки
-    # else:
-    #     # Приветственное сообщение
-    #     pass
 
+    if 'user_id' not in st.session_state:
+        st.session_state.user_id = None
+    if 'username' not in st.session_state:
+        st.session_state.username = None
+
+    db = init_database()
+    
+    render_sidebar(db)
+
+    if st.session_state.user_id is not None:
+        words = db.get_user_words(
+            'common_words',
+            'user_words',
+            ['id', 'russian_word', 'english_word'],
+            ['user_id', st.session_state.user_id]
+        )
+        # Создание вкладок
+        tab1, tab2, tab3, tab4 = st.tabs(["📖 Изучение", "➕ Добавить слово", "🗑️ Удалить слово", "📊 Статистика"])
+        with tab1:
+            render_study_tab(words, db)
+        with tab2:
+            render_add_word_tab(db)
+        with tab3:
+            render_delete_word_tab(words, db)
+        with tab4:
+            render_statistics_tab(st.session_state.user_id, db)
+    else:
+        st.write('Добро пожаловать в EnglishCard. Пожалуйста, авторизуйтесь!')
 
 if __name__ == "__main__":
     main()
