@@ -21,11 +21,11 @@ load_dotenv()
 # ============================================================
 # НАСТРОЙКА СТРАНИЦЫ
 # ============================================================
-# st.set_page_config(
-#     page_title="EnglishCard - Изучение английского",
-#     page_icon="📚",
-#     layout="wide"
-# )
+st.set_page_config(
+    page_title="EnglishCard - Изучение английского",
+    page_icon="📚",
+    layout="wide"
+)
 
 
 # ============================================================
@@ -216,31 +216,6 @@ class DataBase:
             )
             self.conn.commit()
 
-    def update_stats(self, name_table, column: list, values: list, where: list):
-        with self.conn.cursor() as cur:
-            column_where = [c[0] for c in where]
-            value_where = [c[1] for c in where]
-            cur.execute(sql.SQL("SELECT {col} FROM {n_t} WHERE {wh}").format(
-                col=sql.Identifier(', '.join(column)),
-                n_t=sql.Identifier(name_table),
-                wh=sql.Identifier(' = %s AND '.join(column_where))
-            ), (*value_where,))
-            word = cur.fetchall()
-            if len(word) == 0:
-                cur.execute("INSERT INTO {n_t}({col}) VALUES ({val})".format(
-                    n_t=name_table,
-                    col=', '.join(column),
-                    val='%s, ' * len(values)
-                ), (*values,))
-            else:
-                cur.execute(sql.SQL("UPDATE {n_t} SET {val} WHERE {wh}").format(
-                    n_t=name_table,
-                    val=values,
-                    wh=sql.Identifier(' = %s AND '.join(column_where))
-                ),(*value_where,))
-            self.conn.commit()
-
-
     def get_statistics(self, name_table, column: list, where: list) -> dict:
         """ 
         Метод получения статистики, на вход ожидает название таблицы, список колонок и список из 2 элементов, 
@@ -254,7 +229,7 @@ class DataBase:
                     WHERE {where[0]} = %s
                 """,(where[1],)
             )
-            stats = cur.fetchall()  
+            stats = cur.fetchone()  
             stats = dict(zip(column, stats)) 
             print(stats)
 
@@ -274,26 +249,61 @@ class DataBase:
 # ИНТЕРФЕЙС ПРИЛОЖЕНИЯ (НЕОБХОДИМО ДОРАБОТАТЬ)
 # ============================================================
 
-def render_sidebar():
-    """
-    TODO: Реализовать боковую панель с авторизацией
-    - Поле для ввода имени
-    - Кнопка входа
-    - Приветствие после входа
-    - Кнопка выхода
-    """
-    pass
+def render_sidebar(db):
+    """ Боковая панель с авторизацией"""
+    with st.sidebar:
+        if st.session_state.user_id is not None:
+            st.write(f'Привет, {st.session_state.username}!')
+            if st.button('Выйти'):
+                st.session_state.user_id = None
+                st.rerun()
+        else:        
+            name = st.text_input('Имя', placeholder='Ваше имя')
+            if st.button('Войти'):
+                user_id = db.get_id_table('users', 'username', name, 'id')
+                st.session_state.user_id = user_id
+                st.session_state.username = name
+                st.rerun()
 
 
-def render_study_tab(words):
-    """
-    TODO: Реализовать вкладку изучения слов
-    - Отображение текущего слова на русском
-    - 4 кнопки с вариантами перевода
-    - Обработка правильных/неправильных ответов
-    - Кнопка следующего слова
-    """
-    pass
+def render_study_tab(words, db):
+    """ Функция подбора слов, выводит 1 слово на русском и 4 случайных варианта на английском, при ответе обновляет session_state"""
+    if 'correct' in st.session_state:
+        if st.session_state.correct:
+            st.success('Правильно, молодец!')
+        else:
+            st.error('Неверно. Попробуй еще раз!')  
+        del st.session_state.correct    
+
+    random_words = random.choice(words)
+    correct_word = random_words['english_word']
+    four_word = [word['english_word'] for word in random.sample(words, 3)]
+    four_word.append(correct_word)
+    random.shuffle(four_word)
+
+    st.write(f'Выберете правильный перевод слова {random_words["russian_word"]}')
+    col = st.columns(4)
+    for i, word in enumerate(four_word):
+        with col[i]:
+            if st.button(word):
+                if word == correct_word:
+                    st.session_state.correct = True
+                    db.update_stats(
+                        st.session_state.user_id, 
+                        random_words['id'], 
+                        random_words['word_type'], 
+                        word == correct_word
+                    )
+                    st.rerun()
+                else:
+                    st.session_state.correct = False 
+                    db.update_stats(
+                        st.session_state.user_id, 
+                        random_words['id'], 
+                        random_words['word_type'], 
+                        word == correct_word
+                    )
+                    st.rerun()
 
 
 def render_add_word_tab():
@@ -341,10 +351,13 @@ def render_schema():
 
 def main():
     password = os.getenv('PASSWORD_DB', 'postgres')
+    st.session_state.user_id
+    st.session_state.username = None
     list_column_users = [
         'id SERIAL PRIMARY KEY',
         'username VARCHAR(255) NOT NULL',
-        ' created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP'
+        'password VARCHAR(255) NOT NULL',
+        'created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP'
     ]
     list_column_common_words = [
         'id SERIAL PRIMARY KEY',
@@ -373,24 +386,24 @@ def main():
         'FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE',
         'UNIQUE(user_id, word_id, word_type)'
     ]
-    db = DataBase('english_card', 'postgres', password)
-    db.create_table('users', list_column_users)
-    db.create_table('common_words', list_column_common_words)
-    db.create_table('user_words', list_column_user_words)
-    db.create_table('learning_stats', list_column_learning_stats)
-    with open('words.json', encoding='utf-8') as f:
-        json_data = json.load(f)
-    for data in json_data:
-        id_word = db.add_table('common_words', data, 'id')
-        if id_word is None:
-            continue
-        print(f'Значение успешно добавлено: {id_word}')
-    id_name = db.get_id_table('users', 'username', 'Anton', 'id')
-    print(id_name)
-    db.get_statistics(2)
+    # db = DataBase('english_card', 'postgres', password)
+    # db.create_table('users', list_column_users)
+    # db.create_table('common_words', list_column_common_words)
+    # db.create_table('user_words', list_column_user_words)
+    # db.create_table('learning_stats', list_column_learning_stats)
+    # with open('words.json', encoding='utf-8') as f:
+    #     json_data = json.load(f)
+    # for data in json_data:
+    #     id_word = db.add_table('common_words', data, 'id')
+    #     if id_word is None:
+    #         continue
+    #     print(f'Значение успешно добавлено: {id_word}')
+    # id_name = db.get_id_table('users', 'username', 'Anton', 'id')
+    # print(id_name)
+    # db.get_statistics(2)
 
 
-    db.close()    
+    # db.close()    
     """
     Главная функция приложения
     TODO: Реализовать основную логику:
@@ -400,19 +413,19 @@ def main():
     4. Приветственное сообщение для неавторизованных пользователей
     """
     
-    # st.title("📚 EnglishCard - Изучай английский с удовольствием!")
+    st.title("📚 EnglishCard - Изучай английский с удовольствием!")
     
-    # TODO: Инициализация состояния сессии
+    # # TODO: Инициализация состояния сессии
     # st.session_state.user_id
     # st.session_state.username
     
-    # TODO: Инициализация БД
+    # # TODO: Инициализация БД
     # init_database()
     
-    # TODO: Боковая панель с авторизацией
+    # # TODO: Боковая панель с авторизацией
     # render_sidebar()
     
-    # TODO: Основной контент в зависимости от авторизации
+    # # TODO: Основной контент в зависимости от авторизации
     # if st.session_state.user_id:
     #     words = get_user_words(st.session_state.user_id)
     #     # Создание вкладок
